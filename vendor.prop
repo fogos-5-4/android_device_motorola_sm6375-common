@@ -278,7 +278,7 @@ ro.soc.manufacturer=QTI
 debug.stagefright.c2inputsurface=-1
 
 # Surfaceflinger
-debug.sf.enable_gl_backpressure=true
+debug.sf.enable_gl_backpressure=false
 debug.sf.use_phase_offsets_as_durations=1
 debug.sf.late.sf.duration=15666666
 debug.sf.late.app.duration=13666666
@@ -305,7 +305,7 @@ debug.sf.earlyGl.sf.duration.120=12333333
 debug.sf.late.app.duration.120=11666666
 debug.sf.late.sf.duration.120=12333333
 debug.sf.frame_rate_multiple_threshold=120
-debug.sf.predict_hwc_composition_strategy=1
+debug.sf.predict_hwc_composition_strategy=0
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
 persist.sys.sf.force_brightness_capability=1
