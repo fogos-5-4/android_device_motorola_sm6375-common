@@ -125,8 +125,8 @@ echo 40 > /sys/devices/system/cpu/cpu0/core_ctl/busy_down_thres
 echo 100 > /sys/devices/system/cpu/cpu0/core_ctl/offline_delay_ms
 echo 8 > /sys/devices/system/cpu/cpu0/core_ctl/task_thres
 
-# Enable Core control for Silver
-echo 1 > /sys/devices/system/cpu/cpu0/core_ctl/enable
+# Disable Core control for Silver
+echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
 
 # Disable Core control on gold
 echo 0 > /sys/devices/system/cpu/cpu6/core_ctl/enable
@@ -174,9 +174,9 @@ echo 0 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/rtg_boost_freq
 echo 51 > /proc/sys/kernel/sched_min_task_util_for_boost
 echo 35 > /proc/sys/kernel/sched_min_task_util_for_colocation
 
-# sched_load_boost as -6 is equivalent to target load as 85. It is per cpu tunable.
-echo -6 > /sys/devices/system/cpu/cpu6/sched_load_boost
-echo -6 > /sys/devices/system/cpu/cpu7/sched_load_boost
+# Reset Gold sched_load_boost to neutral (do not deflate reported load)
+echo 0 > /sys/devices/system/cpu/cpu6/sched_load_boost
+echo 0 > /sys/devices/system/cpu/cpu7/sched_load_boost
 echo 85 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/hispeed_load
 
 # configure input boost settings
