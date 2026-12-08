@@ -195,10 +195,6 @@ vendor.gralloc.secure_preview_buffer_format=420_sp
 vendor.gralloc.secure_preview_only=1
 vendor.hw.sf.IdleLazyResetThresholdT=1000
 
-# HWUI
-debug.hwui.use_hint_manager=true
-debug.hwui.target_cpu_time_percent=30
-
 # IMS
 persist.vendor.ims.cam_sensor_delay=20
 persist.vendor.ims.disableDebugDataPathLogs=1
@@ -348,10 +344,9 @@ ro.vendor.zram.swapon=true
 # Zygote
 zygote.critical_window.minute=10
 
-# HWUI
+# ADPF / HWUI
 debug.hwui.use_hint_manager=true
 debug.sf.enable_adpf_cpu_hint=true
-debug.hwui.target_cpu_time_percent=30
 
 # Increase max cached processes
 activity_manager.max_cached_processes=64
