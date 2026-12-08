@@ -1,6 +1,9 @@
 # ADPF updates app threads across per-app MLS categories.
 typeattribute hal_power_default mlstrustedsubject;
 
-# Apply per-thread uclamp for app and SurfaceFlinger hint sessions.
+# Apply per-thread uclamp for app, SurfaceFlinger, and system_server hint sessions.
 allow hal_power_default self:global_capability_class_set sys_nice;
-allow hal_power_default { appdomain surfaceflinger }:process setsched;
+allow hal_power_default { appdomain surfaceflinger system_server }:process setsched;
+
+# Allow libprocessgroup to inspect cgroup v2 subtree_control when setting task profiles.
+r_dir_file(hal_power_default, cgroup_v2)
